@@ -65,11 +65,11 @@ function Navi() {
           </Link>
           
           <Link
-            to="/analysis"
+            to="/assistant"
             className="w-full sm:w-auto px-4 py-2 bg-emerald-500 hover:bg-emerald-600 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white font-medium rounded-md transition-colors flex items-center justify-center gap-1.5 ml-2"
           >
-            <span>AI Assistant</span>
-            <span className="text-lg">🧞</span>
+            <span>Contact Us!</span>
+            <span className="text-lg">🚀</span>
           </Link>
         </div>
       </div>

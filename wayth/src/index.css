@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 
 body {
@@ -9,4 +12,16 @@ body {
   font-family: 'Poppins', sans-serif;
 
   
+}
+/* 🔥 Your custom reusable classes */
+.input {
+  @apply w-full p-3 bg-gray-900 border border-gray-600 rounded-lg text-white;
+}
+
+.btn {
+  @apply bg-emerald-500 hover:bg-emerald-600 px-5 py-2 rounded-lg font-semibold;
+}
+
+.btn-outline {
+  @apply border border-gray-500 px-5 py-2 rounded-lg;
 }
