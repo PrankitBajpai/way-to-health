@@ -15,7 +15,6 @@ const Diet = () => {
     diseases: "",
   });
 
-  // ---------------- INPUT ----------------
   const handleChange = (e) => {
     setUserData({ ...userData, [e.target.name]: e.target.value });
   };
@@ -31,7 +30,6 @@ const Diet = () => {
     });
   };
 
-  // ---------------- API ----------------
   const handleSubmit = async () => {
     if (!userData.age || !userData.weight || !userData.height) {
       alert("Please fill Age, Weight and Height");
@@ -41,7 +39,7 @@ const Diet = () => {
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/api/generate-diet", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/generate-diet`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -69,17 +67,14 @@ const Diet = () => {
     }
   };
 
-  // ---------------- UI ----------------
   return (
     <div className="min-h-screen bg-gray-950 text-white flex justify-center p-6">
       <div className="w-full max-w-3xl">
 
-        {/* HEADER */}
         <h1 className="text-3xl font-bold text-emerald-400 text-center mb-8">
           Way To Health AI
         </h1>
 
-        {/* STEP 1 */}
         {step === 1 && (
           <div className="space-y-4">
             <h2 className="text-xl font-semibold">Basic Info</h2>
@@ -94,12 +89,10 @@ const Diet = () => {
           </div>
         )}
 
-        {/* STEP 2 */}
         {step === 2 && (
           <div className="space-y-6">
             <h2 className="text-xl font-semibold">Preferences</h2>
 
-            {/* GOALS */}
             <select
               name="healthGoals"
               value={userData.healthGoals}
@@ -113,7 +106,6 @@ const Diet = () => {
               <option value="bulking">Bulking</option>
             </select>
 
-            {/* DIET PREF */}
             <div className="flex flex-wrap gap-3">
               {["vegetarian", "vegan", "keto", "high_protein"].map((pref) => (
                 <label key={pref} className="flex items-center gap-2 bg-gray-800 px-3 py-2 rounded">
@@ -123,7 +115,6 @@ const Diet = () => {
               ))}
             </div>
 
-            {/* OPTIONAL FIELDS */}
             <div className="space-y-3">
               <input
                 className="input"
@@ -152,7 +143,6 @@ const Diet = () => {
           </div>
         )}
 
-        {/* STEP 3 RESULT */}
         {step === 3 && generatedPlan && (
           <div className="space-y-6">
 

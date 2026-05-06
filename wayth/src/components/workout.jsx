@@ -16,7 +16,6 @@ const WorkoutPlan = () => {
     injuries: "",
   });
 
-  // ---------------- INPUT ----------------
   const handleChange = (e) => {
     setUserData({ ...userData, [e.target.name]: e.target.value });
   };
@@ -32,7 +31,6 @@ const WorkoutPlan = () => {
     });
   };
 
-  // ---------------- API ----------------
   const handleSubmit = async () => {
     if (!userData.age || !userData.weight || !userData.height) {
       alert("Please fill Age, Weight, Height");
@@ -42,7 +40,7 @@ const WorkoutPlan = () => {
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/api/generate-workout", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/generate-workout`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -71,17 +69,14 @@ const WorkoutPlan = () => {
     }
   };
 
-  // ---------------- UI ----------------
   return (
     <div className="min-h-screen bg-gray-950 text-white flex justify-center p-6">
       <div className="w-full max-w-3xl">
 
-        {/* HEADER */}
         <h1 className="text-3xl font-bold text-blue-400 text-center mb-8">
-          Way To Health AI 
+          Way To Health AI
         </h1>
 
-        {/* STEP 1 */}
         {step === 1 && (
           <div className="space-y-4">
             <h2 className="text-xl font-semibold">Basic Info</h2>
@@ -96,12 +91,10 @@ const WorkoutPlan = () => {
           </div>
         )}
 
-        {/* STEP 2 */}
         {step === 2 && (
           <div className="space-y-6">
             <h2 className="text-xl font-semibold">Workout Preferences</h2>
 
-            {/* FITNESS LEVEL */}
             <select
               name="fitnessLevel"
               value={userData.fitnessLevel}
@@ -113,7 +106,6 @@ const WorkoutPlan = () => {
               <option value="advanced">Advanced</option>
             </select>
 
-            {/* GOALS */}
             <select
               name="goals"
               value={userData.goals}
@@ -126,7 +118,6 @@ const WorkoutPlan = () => {
               <option value="endurance">Endurance</option>
             </select>
 
-            {/* WORKOUT DAYS */}
             <div>
               <label className="text-gray-400">
                 Workout Days: {userData.workoutDays}
@@ -142,7 +133,6 @@ const WorkoutPlan = () => {
               />
             </div>
 
-            {/* EQUIPMENT */}
             <div className="flex flex-wrap gap-3">
               {["dumbbells", "barbell", "bands", "bodyweight"].map((item) => (
                 <label key={item} className="flex items-center gap-2 bg-gray-800 px-3 py-2 rounded">
@@ -152,7 +142,6 @@ const WorkoutPlan = () => {
               ))}
             </div>
 
-            {/* OPTIONAL */}
             <input
               className="input"
               placeholder="Injuries (optional)"
@@ -172,11 +161,9 @@ const WorkoutPlan = () => {
           </div>
         )}
 
-        {/* STEP 3 RESULT */}
         {step === 3 && generatedPlan && (
           <div className="space-y-6">
 
-            {/* HEADER */}
             <div className="flex justify-between items-center">
               <h2 className="text-2xl font-bold">Workout Plan</h2>
 
@@ -191,7 +178,6 @@ const WorkoutPlan = () => {
               </span>
             </div>
 
-            {/* SUMMARY */}
             <div className="grid grid-cols-3 gap-4">
               <div className="bg-gray-800 p-4 rounded-xl text-center">
                 <p className="text-gray-400 text-sm">Intensity</p>
@@ -213,7 +199,6 @@ const WorkoutPlan = () => {
               </div>
             </div>
 
-            {/* DAYS */}
             <div className="space-y-4">
               {generatedPlan.days?.map((day, i) => (
                 <div key={i} className="bg-gray-900 p-4 rounded-xl border border-gray-700">
@@ -233,7 +218,6 @@ const WorkoutPlan = () => {
               ))}
             </div>
 
-            {/* RECOMMENDATIONS */}
             <div>
               <h3 className="font-semibold mb-2">Recommendations</h3>
               <ul className="list-disc list-inside text-gray-300">

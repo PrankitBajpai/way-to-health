@@ -16,12 +16,10 @@ const Chatbot = () => {
 
   const chatEndRef = useRef(null);
 
-  // 🔄 Auto scroll
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
 
-  // ---------------- SEND ----------------
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
 
@@ -36,7 +34,7 @@ const Chatbot = () => {
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://localhost:8000/api/chat", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -76,7 +74,6 @@ const Chatbot = () => {
     }
   };
 
-  // ---------------- NLP UX IMPROVEMENT ----------------
   const handleQuickInput = (text) => {
     setInput(text);
   };
